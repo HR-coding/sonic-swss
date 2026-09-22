@@ -1154,7 +1154,7 @@ bool MirrorOrch::activateSession(const string& name, MirrorEntry& session)
         SWSS_LOG_ERROR("Failed to activate mirroring session %s: %d", name.c_str(), status);
         session.status = false;
         session.sessionId = SAI_NULL_OBJECT_ID;
-        return handleSaiCreateStatus(SAI_API_MIRROR, status) != task_need_retry;
+        return handleSaiCreateStatus(SAI_API_MIRROR, status, &session.sessionId) != task_need_retry;
     }
 
     session.status = true;

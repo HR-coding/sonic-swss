@@ -1199,6 +1199,7 @@ void HFTelOrch::createTAM()
             &m_sai_tam_transport_obj) != task_success)
     {
         deleteTAM();
+        deleteNetlinkChannel();
         throw runtime_error("HFTelOrch initialization failure (failed to create tam transport)");
     }
 
@@ -1241,6 +1242,7 @@ void HFTelOrch::createTAM()
             &m_sai_tam_collector_obj) != task_success)
     {
         deleteTAM();
+        deleteNetlinkChannel();
         throw runtime_error("HFTelOrch initialization failure (failed to create tam collector)");
     }
 
@@ -1264,6 +1266,7 @@ void HFTelOrch::createTAM()
             &m_sai_tam_obj) != task_success)
     {
         deleteTAM();
+        deleteNetlinkChannel();
         throw runtime_error("HFTelOrch initialization failure (failed to create tam)");
     }
 
